@@ -62,6 +62,18 @@ impl UpdateBanner {
     }
 }
 
+/// Отправить статистику без проверки обновлений (Flatpak, `update::NOTIFY_UPDATES`):
+/// раз в неделю, ответ не нужен. Ошибки — только в stderr.
+pub fn send_stats() {
+    let Some(url) = update::stats_url() else { return };
+    glib::spawn_future_local(async move {
+        match fetch(&geocode::session(), &url).await {
+            Ok(_) => update::sent(&url),
+            Err(e) => eprintln!("Статистика использования: {e:#}"),
+        }
+    });
+}
+
 /// Версия последнего выпуска, если она новее текущей: свой адрес (он же считает
 /// установки), не ответил — GitHub.
 async fn latest(stats: bool) -> Result<Option<String>> {

@@ -3,7 +3,7 @@
 %global app_id io.github.EvilX.GeoPhotoLibrary
 
 Name:           geo-photo-library
-Version:        1.4.2
+Version:        1.4.3
 Release:        1%{?dist}
 Summary:        Photo catalog with map search by EXIF GPS coordinates
 License:        Apache-2.0
@@ -67,6 +67,12 @@ cargo test --release --offline --locked
 %{_datadir}/icons/hicolor/scalable/apps/%{app_id}.svg
 
 %changelog
+* Fri Dec 18 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.4.3-1
+- Flatpak build prepared for Flathub: sources from the git tag, Cargo dependencies
+  from cargo-sources.json, extended AppStream metadata (screenshots, links, release notes)
+- The Flatpak version shows no update notification (Flatpak updates it); usage statistics
+  are sent separately once a week
+
 * Mon Nov 30 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.4.2-1
 - Anonymous usage statistics: once a week the update check sends the app version, system,
   architecture and package type, without identifiers; can be turned off in Settings

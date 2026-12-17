@@ -76,7 +76,7 @@ cargo test --release
 | `src/ui/textures.rs` | асинхронная загрузка текстур (очередь: последние запрошенные — первыми, ненужные пропускаются), LRU-кэш на 1024 текстуры |
 | `macos/` | нативный интерфейс macOS: пакет SwiftPM (SwiftUI + MapKit), `build-app.sh`, `build-dmg.sh`, `Info.plist`, `AppIcon.svg` (иконка на весь квадрат, рисунок как в `data/icons`) |
 | `examples/bench_thumbs.rs` | бенчмарк этапов генерации миниатюр |
-| `packaging/` | `windows/` — `build-windows.sh` (MSYS2), установщик Inno Setup (`.iss`), иконка `.ico`; RPM spec и `build-rpm.sh`, `build-deb.sh` (DEB для Ubuntu), `build-repo.sh` (репозитории dnf/apt для GitHub Pages); `flatpak/` — манифест Flatpak и `build-flatpak.sh` |
+| `packaging/` | `windows/` — `build-windows.sh` (MSYS2), установщик Inno Setup (`.iss`), иконка `.ico`; RPM spec и `build-rpm.sh`, `build-deb.sh` (DEB для Ubuntu), `build-repo.sh` (репозитории dnf/apt для GitHub Pages); `flatpak/` — манифест Flatpak (он же для Flathub), `cargo-sources.json`, `build-flatpak.sh`, `update-cargo-sources.sh` |
 | `packaging/stats/` | Cloudflare Worker проверки обновлений со счётчиками статистики (D1) и публичная страница `stats.html`: `worker.js`, `schema.sql`, `wrangler.toml` |
 | `data/` | иконка, `.desktop`, metainfo (ID `io.github.EvilX.GeoPhotoLibrary`) |
 | `docs/screenshots/` | скриншоты для README: `map-ru.png`, `map-en.png` (Linux), `macos-*.png`, `windows-*.png` |
@@ -519,12 +519,26 @@ npx wrangler deploy                                  # адрес воркера
 flatpak install --user target/flatpak/geo-photo-library.flatpak
 ```
 
-Манифест `packaging/flatpak/io.github.EvilX.GeoPhotoLibrary.yml`: рантайм GNOME 51 +
-rust-stable. Скрипт, как и для RPM, готовит архив исходников из git и вендоренные
-зависимости Cargo в `target/flatpak/` (сборка внутри flatpak-builder без сети;
-`cargo-vendor.toml` подменяет `.cargo/config.toml`), ставит SDK в пользовательскую
-установку (`--user`, без root) и делает бандл.
+Манифест `packaging/flatpak/io.github.EvilX.GeoPhotoLibrary.yml` — тот же, что для Flathub:
+рантайм GNOME 51 + rust-stable, исходники — тег выпуска из git (`tag` и `commit`), зависимости
+Cargo — `cargo-sources.json` (сборка без сети). `build-flatpak.sh` подменяет блок между метками
+`# >>> app-source` / `# <<< app-source` архивом рабочего дерева (копия манифеста — в
+`target/flatpak/manifest/`), ставит SDK в пользовательскую установку (`--user`, без root),
+прогоняет `flatpak-builder-lint` (манифест и репозиторий) и делает бандл.
 
+- **`cargo-sources.json` пересоздавать после каждого изменения `Cargo.lock`:**
+  `packaging/flatpak/update-cargo-sources.sh` (flatpak-cargo-generator в своём venv в
+  `target/flatpak/tools`). Устаревший файл ловит тест `tests/flatpak.rs`.
+- **Flathub:** приложение публикуется из репозитория `flathub/io.github.EvilX.GeoPhotoLibrary`
+  (первая заявка — PR в ветку `new-pr` репозитория `flathub/flathub`). Каждый выпуск — PR туда
+  с этим манифестом (новые `tag`/`commit`) и `cargo-sources.json`; в нашем манифесте `tag`/`commit`
+  поднимать вместе с версией.
+- Во Flatpak (`GEO_PHOTO_LIBRARY_PACKAGE=flatpak`, `update::NOTIFY_UPDATES`) нет полосы о новой
+  версии и галочки проверки обновлений: обновляет Flathub. Запрос к воркеру идёт только ради
+  статистики (`update::stats_url`, раз в неделю), без отката на GitHub.
+- В metainfo — скриншоты по ссылке на тег (`raw.githubusercontent.com/…/v<версия>/docs/screenshots`),
+  описания выпусков, `<branding>`. Переводы `<li>` — по отдельности, не целыми `<ul>`
+  (`appstreamcli validate` считает это ошибкой).
 - В рантайме нет libshumate (собирается вместе с protobuf-c), а его libheif — без HEVC,
   поэтому собираются свои libde265 и libheif. При обновлении источников менять `sha256`.
 - Права: `--filesystem=home` (библиотека где угодно в домашнем каталоге), сеть для

@@ -670,6 +670,14 @@ pub fn usage_stats() -> &'static str {
 
 /// Пояснение к галочке статистики.
 pub fn usage_stats_hint() -> &'static str {
+    // Во Flatpak проверки обновлений нет — статистика уходит отдельным запросом.
+    if !crate::update::NOTIFY_UPDATES {
+        return tr(
+            "Once a week the app sends its version, operating system, CPU architecture and package type. No identifiers, nothing about your photos.",
+            "Раз в неделю программа отправляет свою версию, операционную систему, архитектуру процессора и тип пакета. Без идентификаторов и без сведений о ваших фото.",
+            "Μία φορά την εβδομάδα η εφαρμογή στέλνει την έκδοσή της, το λειτουργικό σύστημα, την αρχιτεκτονική του επεξεργαστή και τον τύπο πακέτου. Χωρίς αναγνωριστικά και χωρίς στοιχεία για τις φωτογραφίες σας.",
+        );
+    }
     tr(
         "Once a week the update check also sends the app version, operating system, CPU architecture and package type. No identifiers, nothing about your photos.",
         "Раз в неделю вместе с проверкой обновлений отправляются версия программы, операционная система, архитектура процессора и тип пакета. Без идентификаторов и без сведений о ваших фото.",

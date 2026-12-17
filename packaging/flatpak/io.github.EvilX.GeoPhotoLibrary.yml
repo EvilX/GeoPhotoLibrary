@@ -1,6 +1,8 @@
-# Flatpak-манифест GeoPhotoLibrary. Собирать скриптом packaging/flatpak/build-flatpak.sh:
-# он готовит архивы исходников и вендоренных зависимостей Cargo в target/flatpak/
-# (сборка внутри flatpak-builder идёт без сети).
+# Flatpak-манифест GeoPhotoLibrary — тот же, что уходит в Flathub
+# (github.com/flathub/io.github.EvilX.GeoPhotoLibrary) вместе с cargo-sources.json.
+# Исходники — тег выпуска из git; зависимости Cargo — cargo-sources.json
+# (update-cargo-sources.sh, после каждого изменения Cargo.lock). Локально собирать
+# скриптом build-flatpak.sh: он подменяет источник архивом рабочего дерева.
 id: io.github.EvilX.GeoPhotoLibrary
 runtime: org.gnome.Platform
 runtime-version: '51'
@@ -114,14 +116,15 @@ modules:
       - install -Dm0644 data/io.github.EvilX.GeoPhotoLibrary.metainfo.xml /app/share/metainfo/io.github.EvilX.GeoPhotoLibrary.metainfo.xml
       - install -Dm0644 data/icons/io.github.EvilX.GeoPhotoLibrary.svg /app/share/icons/hicolor/scalable/apps/io.github.EvilX.GeoPhotoLibrary.svg
     sources:
-      # Архивы создаёт build-flatpak.sh.
-      - type: archive
-        path: ../../target/flatpak/geo-photo-library-src.tar.gz
-      - type: archive
-        path: ../../target/flatpak/geo-photo-library-vendor.tar.xz
-        dest: vendor
-      # Заменяет .cargo/config.toml проекта: зависимости из vendor/, pkg-config из SDK.
-      - type: file
-        path: cargo-vendor.toml
-        dest: .cargo
-        dest-filename: config.toml
+      # Между метками — источник программы; build-flatpak.sh заменяет этот блок.
+      # >>> app-source
+      - type: git
+        url: https://github.com/EvilX/GeoPhotoLibrary.git
+        tag: v1.4.2
+        commit: 5cea41480d0a9c4b4ee27986e31c11f49a44aaa3
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+      # <<< app-source
+      # Вендоренные зависимости и cargo/config с подменой crates.io.
+      - cargo-sources.json

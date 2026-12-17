@@ -1,6 +1,6 @@
 //! Диалог настроек: путь к библиотеке фотографий, просмотрщик и редактор.
 use super::textures::image_apps;
-use crate::{config::Config, i18n};
+use crate::{config::Config, i18n, update};
 use gtk::{gio, glib, prelude::*};
 use std::path::{Path, PathBuf};
 
@@ -150,12 +150,19 @@ pub fn show(parent: &gtk::ApplicationWindow, config: &Config, on_save: impl Fn(C
     let check_updates = gtk::CheckButton::with_label(i18n::check_updates());
     check_updates.set_active(config.check_updates);
     check_updates.set_margin_top(8);
-    content.append(&check_updates);
+    // Во Flatpak о новых версиях не сообщается (`update::NOTIFY_UPDATES`) — галочки нет.
+    if update::NOTIFY_UPDATES {
+        content.append(&check_updates);
+    }
     // Статистика идёт вместе с проверкой обновлений — без неё галочка недоступна.
     let usage_stats = gtk::CheckButton::with_label(i18n::usage_stats());
     usage_stats.set_active(config.usage_stats);
     usage_stats.set_tooltip_text(Some(i18n::usage_stats_hint()));
-    check_updates.bind_property("active", &usage_stats, "sensitive").sync_create().build();
+    if update::NOTIFY_UPDATES {
+        check_updates.bind_property("active", &usage_stats, "sensitive").sync_create().build();
+    } else {
+        usage_stats.set_margin_top(8);
+    }
     content.append(&usage_stats);
     let stats_hint = gtk::Label::new(Some(i18n::usage_stats_hint()));
     stats_hint.set_xalign(0.0);

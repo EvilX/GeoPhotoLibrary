@@ -25,6 +25,10 @@ pub const PACKAGE: &str = match option_env!("GEO_PHOTO_LIBRARY_PACKAGE") {
     Some(p) => p,
     None => "source",
 };
+/// Сообщать ли о новых версиях. Flatpak обновляет Flathub, а его правила не разрешают
+/// предлагать обновление в обход него: там нет ни полосы, ни галочки проверки, и запрос
+/// идёт только ради статистики (`stats_url`).
+pub const NOTIFY_UPDATES: bool = !same(PACKAGE, "flatpak");
 /// Сайт программы: ссылка из уведомления о новой версии.
 pub const SITE_URL: &str = "https://evilx.github.io/GeoPhotoLibrary/";
 /// Текущая версия.
@@ -148,6 +152,30 @@ pub fn check_url(stats: bool) -> String {
     format!("{base}/v1/latest{}", query.unwrap_or_default())
 }
 
+/// Адрес запроса только ради статистики (сборки без уведомления о версиях, `NOTIFY_UPDATES`):
+/// `None` — своего адреса нет или на этой неделе статистика уже отправлена.
+pub fn stats_url() -> Option<String> {
+    let base = endpoint()?;
+    let query = ping_query(&Usage::load(), this_week())?;
+    Some(format!("{base}/v1/latest{query}"))
+}
+
+/// Сравнение строк при компиляции (`==` для `&str` в `const` недоступно).
+const fn same(a: &str, b: &str) -> bool {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < a.len() {
+        if a[i] != b[i] {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
 /// Запрос по адресу из `check_url` получил ответ: если он нёс статистику, до следующей
 /// недели она не отправляется.
 pub fn sent(url: &str) {
@@ -173,6 +201,14 @@ pub fn fallback(url: &str) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn same_str() {
+        assert!(same("flatpak", "flatpak"));
+        assert!(!same("flatpak", "flatpa"));
+        assert!(!same("rpm", "deb"));
+        assert_eq!(NOTIFY_UPDATES, PACKAGE != "flatpak");
+    }
 
     #[test]
     fn weeks() {

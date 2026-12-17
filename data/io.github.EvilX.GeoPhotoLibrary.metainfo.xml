@@ -12,21 +12,134 @@
   <summary xml:lang="el">Περιήγηση φωτογραφιών ανά ημερομηνία και στον παγκόσμιο χάρτη</summary>
   <description>
     <p>
-      Photo catalog that indexes a folder of photos (JPEG, HEIC, PNG, WebP, TIFF),
-      shows them in a year/month/day tree and places them on an OpenStreetMap
-      map using GPS coordinates from EXIF metadata.
+      Photo catalog that indexes a folder of photos and videos, shows them in a
+      year/month/day tree and places them on an OpenStreetMap map using GPS
+      coordinates from EXIF metadata.
+    </p>
+    <p xml:lang="ru">
+      Каталог фотографий: индексирует папку с фото и видео, показывает их в дереве
+      «год → месяц → день» и раскладывает на карте OpenStreetMap по GPS-координатам
+      из EXIF.
+    </p>
+    <p xml:lang="el">
+      Κατάλογος φωτογραφιών που ευρετηριάζει έναν φάκελο με φωτογραφίες και βίντεο,
+      τα εμφανίζει σε δέντρο έτος/μήνας/ημέρα και τα τοποθετεί σε χάρτη OpenStreetMap
+      με βάση τις συντεταγμένες GPS από τα μεταδεδομένα EXIF.
+    </p>
+    <ul>
+      <li>Map with photo previews grouped into clusters and a list of the photos in the visible area</li>
+      <li xml:lang="ru">Карта с превью фото, сгруппированными в кластеры, и список фото в видимой области</li>
+      <li xml:lang="el">Χάρτης με προεπισκοπήσεις φωτογραφιών σε ομάδες και λίστα των φωτογραφιών της ορατής περιοχής</li>
+      <li>Filter the map by year, month or day; search for a place by name</li>
+      <li xml:lang="ru">Фильтр карты по году, месяцу или дню; поиск места по названию</li>
+      <li xml:lang="el">Φίλτρο του χάρτη ανά έτος, μήνα ή ημέρα· αναζήτηση τοποθεσίας με το όνομα</li>
+      <li>Date tree with photo counts; filter photos with or without coordinates, or videos</li>
+      <li xml:lang="ru">Дерево дат со счётчиками; фильтр фото с координатами, без них или видео</li>
+      <li xml:lang="el">Δέντρο ημερομηνιών με μετρητές· φίλτρο φωτογραφιών με ή χωρίς συντεταγμένες ή βίντεο</li>
+      <li>Edit coordinates and other EXIF tags of one or several photos</li>
+      <li xml:lang="ru">Редактирование координат и других тегов EXIF одного или нескольких фото</li>
+      <li xml:lang="el">Επεξεργασία συντεταγμένων και άλλων ετικετών EXIF μίας ή πολλών φωτογραφιών</li>
+      <li>JPEG, HEIC, PNG, WebP, TIFF and DNG photos; MP4, MOV and other videos</li>
+      <li xml:lang="ru">Фото JPEG, HEIC, PNG, WebP, TIFF и DNG; видео MP4, MOV и другие</li>
+      <li xml:lang="el">Φωτογραφίες JPEG, HEIC, PNG, WebP, TIFF και DNG· βίντεο MP4, MOV και άλλα</li>
+      <li>Fast incremental rescans of large libraries</li>
+      <li xml:lang="ru">Быстрое повторное сканирование больших библиотек</li>
+      <li xml:lang="el">Γρήγορη επανασάρωση μεγάλων βιβλιοθηκών</li>
+    </ul>
+    <p>
+      Map tiles come from OpenStreetMap and place search uses Nominatim. Once a week the
+      app sends anonymous usage statistics (version, system, architecture and package type,
+      no identifiers); this can be turned off in Settings.
+    </p>
+    <p xml:lang="ru">
+      Тайлы карты загружаются с OpenStreetMap, поиск места — через Nominatim. Раз в неделю
+      программа отправляет анонимную статистику (версия, система, архитектура и тип пакета,
+      без идентификаторов); её можно отключить в настройках.
+    </p>
+    <p xml:lang="el">
+      Τα πλακίδια του χάρτη προέρχονται από το OpenStreetMap και η αναζήτηση τοποθεσίας
+      χρησιμοποιεί το Nominatim. Μία φορά την εβδομάδα η εφαρμογή στέλνει ανώνυμα
+      στατιστικά χρήσης (έκδοση, σύστημα, αρχιτεκτονική και τύπο πακέτου, χωρίς
+      αναγνωριστικά)· μπορούν να απενεργοποιηθούν στις Ρυθμίσεις.
     </p>
   </description>
   <launchable type="desktop-id">io.github.EvilX.GeoPhotoLibrary.desktop</launchable>
-  <url type="homepage">https://github.com/EvilX/GeoPhotoLibrary</url>
+  <url type="homepage">https://evilx.github.io/GeoPhotoLibrary/</url>
+  <url type="bugtracker">https://github.com/EvilX/GeoPhotoLibrary/issues</url>
+  <url type="vcs-browser">https://github.com/EvilX/GeoPhotoLibrary</url>
   <provides>
     <binary>geo-photo-library</binary>
   </provides>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Photos on the map and the list of photos in the visible area</caption>
+      <caption xml:lang="ru">Фото на карте и список фото в видимой области</caption>
+      <caption xml:lang="el">Φωτογραφίες στον χάρτη και λίστα των φωτογραφιών της ορατής περιοχής</caption>
+      <image type="source" width="1280" height="820">https://raw.githubusercontent.com/EvilX/GeoPhotoLibrary/v1.4.3/docs/screenshots/map-en.png</image>
+      <image type="source" width="1280" height="820" xml:lang="ru">https://raw.githubusercontent.com/EvilX/GeoPhotoLibrary/v1.4.3/docs/screenshots/map-ru.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#99c1f1</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="1.4.2" date="2026-11-30"/>
-    <release version="1.4.1" date="2026-11-27"/>
-    <release version="1.4.0" date="2026-11-27"/>
+    <release version="1.4.3" date="2026-12-18">
+      <description>
+        <ul>
+          <li>Richer app description, screenshots and links for software centers</li>
+          <li xml:lang="ru">Подробное описание, скриншоты и ссылки для центров приложений</li>
+          <li xml:lang="el">Πληρέστερη περιγραφή, στιγμιότυπα και σύνδεσμοι για τα κέντρα λογισμικού</li>
+          <li>The Flatpak version no longer shows its own update notification: Flatpak updates it</li>
+          <li xml:lang="ru">Версия Flatpak больше не сообщает о новых версиях сама: её обновляет Flatpak</li>
+          <li xml:lang="el">Η έκδοση Flatpak δεν ειδοποιεί πλέον μόνη της για ενημερώσεις: την ενημερώνει το Flatpak</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.4.2" date="2026-11-30">
+      <description>
+        <ul>
+          <li>Anonymous weekly usage statistics without identifiers; can be turned off in Settings</li>
+          <li xml:lang="ru">Анонимная статистика использования раз в неделю, без идентификаторов; отключается в настройках</li>
+          <li xml:lang="el">Ανώνυμα εβδομαδιαία στατιστικά χρήσης χωρίς αναγνωριστικά· απενεργοποιούνται στις Ρυθμίσεις</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.4.1" date="2026-11-27">
+      <description>
+        <ul>
+          <li>The scanner keeps records when a folder cannot be read or the library disk is not mounted</li>
+          <li xml:lang="ru">Сканер не удаляет записи, если папку не удалось прочитать или диск библиотеки не подключён</li>
+          <li xml:lang="el">Η σάρωση δεν διαγράφει εγγραφές όταν ένας φάκελος δεν διαβάζεται ή ο δίσκος της βιβλιοθήκης δεν είναι συνδεδεμένος</li>
+          <li>EXIF writing shows progress and reports files that could not be saved</li>
+          <li xml:lang="ru">Запись EXIF показывает ход и сообщает о файлах, которые не удалось сохранить</li>
+          <li xml:lang="el">Η εγγραφή EXIF δείχνει την πρόοδο και αναφέρει τα αρχεία που δεν αποθηκεύτηκαν</li>
+          <li>More keyboard shortcuts in the photo grid</li>
+          <li xml:lang="ru">Новые сочетания клавиш в сетке фото</li>
+          <li xml:lang="el">Περισσότερες συντομεύσεις πληκτρολογίου στο πλέγμα φωτογραφιών</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.4.0" date="2026-11-27">
+      <description>
+        <ul>
+          <li>Videos in the library: shown by date with a frame thumbnail and duration</li>
+          <li xml:lang="ru">Видео в библиотеке: по датам, с кадром-миниатюрой и длительностью</li>
+          <li xml:lang="el">Βίντεο στη βιβλιοθήκη: ανά ημερομηνία, με μικρογραφία καρέ και διάρκεια</li>
+          <li>A “Videos” item in the filter above the date tree</li>
+          <li xml:lang="ru">Пункт «Видео» в фильтре над деревом дат</li>
+          <li xml:lang="el">Επιλογή «Βίντεο» στο φίλτρο πάνω από το δέντρο ημερομηνιών</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.3.9" date="2026-11-26"/>
     <release version="1.3.8" date="2026-11-26"/>
     <release version="1.3.7" date="2026-11-26"/>

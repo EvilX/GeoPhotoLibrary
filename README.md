@@ -74,7 +74,7 @@ The description below is for Linux; the differences of the macOS version are lis
 - **Update check:** on startup the app asks GitHub for the latest release
   (`api.github.com`); if it is newer, a bar above the tabs shows its version and a link to the
   [website](https://evilx.github.io/GeoPhotoLibrary/). Turned off in Settings
-  («Check for updates at startup»).
+  («Check for updates at startup»). The Flatpak version has no update check: Flatpak updates it.
 - **Anonymous usage statistics:** once a week the update check also sends the app version,
   operating system, CPU architecture, package type (RPM, DEB, Flatpak, DMG, Windows) and how long
   ago the app was first started (a week, a month, half a year or more). There is no installation

@@ -8,13 +8,13 @@ use super::{
     menu::{icon_menu, Item},
     settings,
     textures::{self, TextureCache},
-    update_banner::UpdateBanner,
+    update_banner::{self, UpdateBanner},
     CSS,
 };
 use crate::{
     config::{self, Config, MapView, SortOrder},
     db::{Db, Photo},
-    geotag, i18n, paths, scanner, trace,
+    geotag, i18n, paths, scanner, trace, update,
 };
 use gtk::{gdk, gio, glib, prelude::*};
 use std::{
@@ -302,8 +302,13 @@ pub fn build(app: &gtk::Application) {
     } else {
         open_settings(&state);
     }
-    if state.config.borrow().check_updates {
-        banner.check(state.config.borrow().usage_stats);
+    let (check, stats) = (state.config.borrow().check_updates, state.config.borrow().usage_stats);
+    if !update::NOTIFY_UPDATES {
+        if stats {
+            update_banner::send_stats();
+        }
+    } else if check {
+        banner.check(stats);
     }
     debug_action(&state.window);
     debug_screenshot(&state.window, &stack);
