@@ -1,0 +1,41 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64
+Codename: resolute
+Components: main
+Date: Tue, 29 Dec 2026 17:12:15 +0000
+Label: geo-photo-library
+Origin: geo-photo-library
+Suite: resolute
+MD5Sum:
+ f56b488518db991bd0a6600973671c5b              168 Release
+ 8ef3818ba2147492ba157110b5e14c2e             3587 main/binary-amd64/Packages
+ 567820c18dd90149dd7ff8f52cce9a35             1191 main/binary-amd64/Packages.gz
+ c98aaa91b9ac0bbadc0bfcc0891eb661             3863 main/binary-arm64/Packages
+ 5c1ad933f02ebc56172f4c22b520cb68             1227 main/binary-arm64/Packages.gz
+SHA1:
+ 31346dedb1d6ae7a9a7d1997fee3f2db2f1d235a              168 Release
+ 72278d3849b7f8ca0b1ff31be56c2621dea2a11f             3587 main/binary-amd64/Packages
+ 5bc1994b30498acffdd5489e3ee16edc154bf170             1191 main/binary-amd64/Packages.gz
+ e615d4e5a94e45963d3b3f123194135430e9cb37             3863 main/binary-arm64/Packages
+ ea2fcd55f6b49b3123c84b43329ec61dfe16bb00             1227 main/binary-arm64/Packages.gz
+SHA256:
+ 5066321e4638eaaf22a97782bb98ab5fcfed71643089b58c79bcb7944c19e68d              168 Release
+ e531ee9c435a7638a08115027c3b383059c4c1eeeae9ba69fe848c891c07b916             3587 main/binary-amd64/Packages
+ 1a6952da8336f9491f40c0cae77424cc128140b2a7a2f08be5a3d15c26027d00             1191 main/binary-amd64/Packages.gz
+ 896a2b15bcd634305ee5457b1f8cea4c0819a1efd7567af5e80a2454926df904             3863 main/binary-arm64/Packages
+ 793d8622ff70054aa21cd328d4f323261d90c8470ff1ef258749503ffb2d11a2             1227 main/binary-arm64/Packages.gz
+SHA512:
+ b47bd2d028f446d3fc92a99c9b037744b6618ba60a93662c8430425895ec8bc8f67523138d79b31c520a3d08db4046fae52d4c6769e201ef49f18d8ef6aeb1bf              168 Release
+ 08fb4b97990fa07987559842fba8d188d49529e2298a637c2867120aa0ee4a89b8f9199a9e5ffe7c5761ba8b7142d60d6ee4dbd9043a80dbc174c970ba028dca             3587 main/binary-amd64/Packages
+ d08015c198f5b403f0c83f48a26ec6cf3431922487bf4b4ace3762db4e97995a61bfe22d4d36cd5130045fcbc3b204ba7ffab8f1592968a220954a0433ee19c8             1191 main/binary-amd64/Packages.gz
+ f3accf8db86041720d848724d78b6e92ec171d9ee6bac26ecd53f96d56df769f6cbc31422ff1255cba4e6faa0b53159da5a422079c66f019ce00664ec61a60b5             3863 main/binary-arm64/Packages
+ 7c0415bf4e9b8bfbb0283e5c32a4c65e63ecaeae35673332fd3cc3cc726befca825d9afa05aa924bcbf5e86b7a0ad807b097543dae860e2fc6ac77bf7b966b94             1227 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQT2y9rqxguHNEq+axYIKmWk6j7r3wUCazPp7wAKCRAIKmWk6j7r
+3yrDAQCDVncBkopL+9ZBVpm/QXLShoQEOiXxOhCBOvqWI0BcmQD8CB5QA1KwCgvr
+otO8/3FEv80DgNTRKvrdxw5+3azgiQk=
+=Yhwi
+-----END PGP SIGNATURE-----
