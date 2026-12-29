@@ -120,8 +120,8 @@ modules:
       # >>> app-source
       - type: git
         url: https://github.com/EvilX/GeoPhotoLibrary.git
-        tag: v1.4.3
-        commit: 0b3ce5e643e3bcc97f0b0239db4a2dd2d92a79b7
+        tag: v1.4.4
+        commit: d0b1c949c8ccf36e34e06452cd517bb595a69628
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
