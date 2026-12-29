@@ -3,7 +3,7 @@
 %global app_id io.github.EvilX.GeoPhotoLibrary
 
 Name:           geo-photo-library
-Version:        1.4.3
+Version:        1.4.4
 Release:        1%{?dist}
 Summary:        Photo catalog with map search by EXIF GPS coordinates
 License:        Apache-2.0
@@ -67,6 +67,10 @@ cargo test --release --offline --locked
 %{_datadir}/icons/hicolor/scalable/apps/%{app_id}.svg
 
 %changelog
+* Tue Dec 29 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.4.4-1
+- Place search: the list of found places and the "nothing found" message no longer
+  disappear right after they are shown (GTK 4.24)
+
 * Fri Dec 18 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.4.3-1
 - Flatpak build prepared for Flathub: sources from the git tag, Cargo dependencies
   from cargo-sources.json, extended AppStream metadata (screenshots, links, release notes)

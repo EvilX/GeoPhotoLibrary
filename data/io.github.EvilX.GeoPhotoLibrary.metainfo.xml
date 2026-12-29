@@ -75,8 +75,8 @@
       <caption>Photos on the map and the list of photos in the visible area</caption>
       <caption xml:lang="ru">Фото на карте и список фото в видимой области</caption>
       <caption xml:lang="el">Φωτογραφίες στον χάρτη και λίστα των φωτογραφιών της ορατής περιοχής</caption>
-      <image type="source" width="1280" height="820">https://raw.githubusercontent.com/EvilX/GeoPhotoLibrary/v1.4.3/docs/screenshots/map-en.png</image>
-      <image type="source" width="1280" height="820" xml:lang="ru">https://raw.githubusercontent.com/EvilX/GeoPhotoLibrary/v1.4.3/docs/screenshots/map-ru.png</image>
+      <image type="source" width="1280" height="820">https://raw.githubusercontent.com/EvilX/GeoPhotoLibrary/v1.4.4/docs/screenshots/map-en.png</image>
+      <image type="source" width="1280" height="820" xml:lang="ru">https://raw.githubusercontent.com/EvilX/GeoPhotoLibrary/v1.4.4/docs/screenshots/map-ru.png</image>
     </screenshot>
   </screenshots>
   <branding>
@@ -92,6 +92,15 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.4.4" date="2026-12-29">
+      <description>
+        <ul>
+          <li>Place search on the map: the list of found places no longer disappears right away</li>
+          <li xml:lang="ru">Поиск места на карте: список найденных мест больше не пропадает сразу после появления</li>
+          <li xml:lang="el">Αναζήτηση τοποθεσίας στον χάρτη: η λίστα αποτελεσμάτων δεν εξαφανίζεται πλέον αμέσως</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.3" date="2026-12-18">
       <description>
         <ul>

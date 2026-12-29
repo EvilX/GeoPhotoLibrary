@@ -33,6 +33,7 @@ type PlaceHandler = Box<dyn Fn(&Place)>;
 pub struct PlaceSearch {
     pub entry: gtk::SearchEntry,
     popover: gtk::Popover,
+    scroll: gtk::ScrolledWindow,
     list: gtk::ListBox,
     places: RefCell<Vec<Place>>,
     session: soup::Session,
@@ -71,6 +72,7 @@ impl PlaceSearch {
         let this = Rc::new(Self {
             entry,
             popover,
+            scroll,
             list,
             places: RefCell::default(),
             session: geocode::session(),
@@ -164,6 +166,13 @@ impl PlaceSearch {
     /// Показать в списке найденные места либо (без мест) сообщение; `true` при нём —
     /// с индикатором: запрос ещё идёт.
     fn show(&self, places: Vec<Place>, message: Option<(&str, bool)>) {
+        // GTK (4.24) закрывает открытый popover, если его содержимому стало мало места:
+        // список найденного шире строки «идёт поиск» и пропадал. Поэтому открываем заново,
+        // а у сообщения выключаем полосу прокрутки — она выше него, и её высота меняется
+        // уже после показа.
+        self.popover.popdown();
+        let policy = if message.is_some() { gtk::PolicyType::Never } else { gtk::PolicyType::Automatic };
+        self.scroll.set_vscrollbar_policy(policy);
         self.list.remove_all();
         if let Some((text, busy)) = message {
             let label = gtk::Label::new(Some(text));
